@@ -16,6 +16,7 @@ export function Header() {
     { path: '/price', label: '价格公示' },
     { path: '/articles', label: '殡葬知识' },
     { path: '/about', label: '关于我们' },
+    { path: '/contact', label: '联系我们' },
   ];
 
   const isActive = (path: string) => {
