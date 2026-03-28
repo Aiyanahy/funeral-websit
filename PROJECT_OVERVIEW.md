@@ -52,7 +52,7 @@
 ## 📁 项目结构
 
 ```
-funeral-website/
+funeral-websit/
 ├── src/
 │   ├── app/                    # Next.js 路由
 │   │   ├── (public)/          # 前台页面
@@ -158,7 +158,7 @@ funeral-website/
 ### 安装
 
 ```bash
-cd funeral-website
+cd funeral-websit
 npm install
 ```
 
@@ -220,13 +220,13 @@ vercel --prod
 ### 方案二：阿里云/腾讯云
 ```bash
 npm run build
-pm2 start npm --name "funeral-website" -- start
+pm2 start npm --name "funeral-websit" -- start
 ```
 
 ### 方案三：Docker
 ```bash
-docker build -t funeral-website .
-docker run -p 3000:3000 funeral-website
+docker build -t funeral-websit .
+docker run -p 3000:3000 funeral-websit
 ```
 
 详细部署步骤请查看 `DEPLOYMENT.md`

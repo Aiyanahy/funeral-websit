@@ -193,14 +193,14 @@
 
 **macOS/Linux:**
 ```bash
-cd funeral-website
+cd funeral-websit
 ./init.sh
 npm run dev
 ```
 
 **Windows:**
 ```bash
-cd funeral-website
+cd funeral-websit
 init.bat
 npm run dev
 ```

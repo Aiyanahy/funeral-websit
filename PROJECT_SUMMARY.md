@@ -95,7 +95,7 @@
 ## 项目结构
 
 ```
-funeral-website/
+funeral-websit/
 ├── src/
 │   ├── app/
 │   │   ├── (public)/

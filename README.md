@@ -16,7 +16,7 @@
 ## 项目结构
 
 ```
-funeral-website/
+funeral-websit/
 ├── src/
 │   ├── app/                    # Next.js App Router 路由
 │   │   ├── (public)/          # 前台页面

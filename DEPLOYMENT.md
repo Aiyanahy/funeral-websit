@@ -38,7 +38,7 @@ vercel login
 
 3. 部署:
 ```bash
-cd funeral-website
+cd funeral-websit
 vercel
 ```
 
@@ -78,7 +78,7 @@ npm install -g pm2
 ```bash
 # 使用 git
 git clone <your-repo>
-cd funeral-website
+cd funeral-websit
 
 # 或使用 scp 上传
 scp -r ./project user@server:/path/to/deploy
@@ -100,9 +100,9 @@ cp .env.example .env
 npm run build
 ```
 
-6. 使用 PM2 启动:
+6.8. 使用 PM2 启动:
 ```bash
-pm2 start npm --name "funeral-website" -- start
+pm2 start npm --name "funeral-websit" -- start
 pm2 save
 pm2 startup
 ```
