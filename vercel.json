@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "name": "上海殡葬服务中心",
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
   "installCommand": "npm install",

@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
         contactPhone: data.contactPhone,
         serviceAddress: data.serviceAddress,
         serviceTime: new Date(data.serviceTime),
-        serviceIds: data.serviceIds ? JSON.stringify(data.serviceIds) : null,
+        serviceIds: data.serviceIds ? JSON.stringify(data.serviceIds) : '[]',
         remark: data.remark,
       },
     });

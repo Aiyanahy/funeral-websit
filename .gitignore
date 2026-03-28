@@ -43,3 +43,4 @@ prisma/migrations
 # Database (SQLite)
 *.db
 *.db-journal
+.env*.local
