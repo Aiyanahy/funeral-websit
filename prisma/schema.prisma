@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 用户表 (后台管理用户)
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String   @unique
+  email     String?
+  password  String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  @@map("users")
+}
+
+// 服务项目表
+model Service {
+  id          Int      @id @default(autoincrement())
+  name        String
+  category    String
+  price       Float
+  description String?
+  images      String? // JSON 数组
+  isActive    Boolean  @default(true) @map("is_active")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  @@map("services")
+}
+
+// 预约表
+model Appointment {
+  id             Int      @id @default(autoincrement())
+  contactName    String   @map("contact_name")
+  contactPhone   String   @map("contact_phone")
+  serviceAddress String   @map("service_address")
+  serviceTime    DateTime @map("service_time")
+  serviceIds     String   // JSON 数组，服务 ID 列表
+  status         String   @default("PENDING")
+  remark         String?
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  
+  @@map("appointments")
+}
+
+// 文章表 (知识库/新闻)
+model Article {
+  id          Int       @id @default(autoincrement())
+  title       String
+  content     String
+  category    String
+  slug        String?   @unique
+  seoKeywords String?   @map("seo_keywords")
+  seoDesc     String?   @map("seo_description")
+  coverImage  String?   @map("cover_image")
+  isPublished Boolean   @default(false) @map("is_published")
+  publishedAt DateTime? @map("published_at")
+  viewCount   Int       @default(0) @map("view_count")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  
+  @@index([category])
+  @@index([isPublished])
+  @@map("articles")
+}
+
+// 网站设置表
+model Setting {
+  id        Int     @id @default(autoincrement())
+  key       String  @unique
+  value     String?
+  desc      String?
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  @@map("settings")
+}
+
+// 留言/咨询表
+model Inquiry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String?
+  message   String
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+  
+  @@map("inquiries")
+}

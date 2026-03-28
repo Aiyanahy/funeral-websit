@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "name": "上海殡葬服务中心",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "outputDirectory": ".next",
+  "env": {
+    "NEXT_PUBLIC_SITE_NAME": "上海殡葬服务中心",
+    "NEXT_PUBLIC_SITE_PHONE": "021-12345678"
+  },
+  "regions": ["hnd1"],
+  "functions": {
+    "src/app/api/**/*.ts": {
+      "maxDuration": 10
+    }
+  }
+}
