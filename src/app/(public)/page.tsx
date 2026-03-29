@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
+import { LocalBusinessData, ServiceData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
-  title: '上海殡葬礼仪服务 - 礼敬生命 · 圆满人生',
-  description: '上海殡葬服务中心专注于高端丧礼策划、全程殡葬礼仪指导，秉承"礼敬生命 · 圆满人生"的宗旨，提供有温度、有尊严的殡葬服务。',
+  title: '上海殡葬一条龙服务 - 专业殡仪服务 - 24 小时电话 021-12345678',
+  description: '【上海殡葬服务中心】提供专业殡葬一条龙服务，包括遗体接运、殡仪服务、火化服务、安葬服务等。24 小时服务热线：021-12345678，价格透明，专业可靠。服务区域：浦东新区、黄浦区、静安区等上海全市。',
+  keywords: ['上海殡葬服务', '上海殡仪馆', '殡葬一条龙', '上海火化服务', '上海墓地', '上海殡葬服务电话', '上海殡葬服务价格', '上海 24 小时殡葬服务', '浦东新区殡葬服务'],
 };
 
 export default async function HomePage() {
@@ -21,7 +23,12 @@ export default async function HomePage() {
   });
 
   return (
-    <div className="bg-warm-50">
+    <>
+      {/* 结构化数据 - SEO */}
+      <LocalBusinessData />
+      <ServiceData />
+      
+      <div className="bg-warm-50">
       {/* Hero Banner - 文化气息的渐变背景 */}
       <section className="relative h-[650px] warm-gradient overflow-hidden">
         {/* 装饰性背景元素 */}
@@ -324,5 +331,6 @@ export default async function HomePage() {
         </div>
       </section>
     </div>
+    </>
   );
 }
